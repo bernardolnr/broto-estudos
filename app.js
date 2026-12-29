@@ -409,6 +409,15 @@ $("grade").addEventListener("change", () => {
 renderSubjects();
 $("start").addEventListener("click", () => show("choose"));
 $("courses-start").addEventListener("click", () => show("courses"));
+document.querySelectorAll(".mascot-speech, .mascot-guide").forEach(button =>
+  button.addEventListener("click", () => {
+    if (!window.speechSynthesis || !window.SpeechSynthesisUtterance) return;
+    const phrase = new SpeechSynthesisUtterance("Vamos aprender!");
+    phrase.lang = "pt-BR";
+    phrase.pitch = 1.2;
+    speechSynthesis.cancel();
+    speechSynthesis.speak(phrase);
+  }));
 $("continue").addEventListener("click", () => {
   if (!last) return;
   const index = subjects.findIndex(s => s.name === last.subject);
