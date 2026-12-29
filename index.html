@@ -133,6 +133,10 @@
     .course-greeting { position: absolute; top: 23px; right: 20px; padding: 6px 12px; border-radius: 17px 17px 17px 5px; background: #fffdf4e8; color: #215b39; font: 600 17px Fredoka, sans-serif; transform: rotate(5deg); }
     .course-card h3 { margin: 0 0 5px; font-size: 33px; }
     .course-card p { margin-bottom: 0; color: #e5f4e4; line-height: 1.4; }
+    .course-hero { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: center; gap: 32px; margin: 12px 0 32px; }
+    .course-hero .section-top { display: block; margin: 0; }
+    .course-hero .section-intro { margin-top: 22px; }
+    .course-hero .hero-mascot { justify-self: end; }
     .mascot-guide { display: block; width: 116px; height: 137px; margin: 0 0 22px; object-fit: contain; animation: mascot-wave 3s ease-in-out infinite; }
     .settings { display: flex; flex-wrap: wrap; gap: 14px; align-items: end; margin: 6px 0 27px; }
     .setting { display: grid; gap: 8px; font-weight: 800; color: #29583b; }
@@ -241,6 +245,8 @@
       .lead { font-size: 17px; }
       .hero-art { min-height: 350px; margin-top: 15px; }
       .hero-mascot { width: min(85%, 330px); }
+      .course-hero { grid-template-columns: 1fr; gap: 12px; }
+      .course-hero .hero-mascot { justify-self: center; }
       .hero-sticker { width: 68px; height: 68px; border-radius: 19px; font-size: 36px; }
       .hero-spark { font-size: 45px; }
       .section-top { align-items: start; flex-direction: column; margin-top: 30px; }
@@ -310,11 +316,13 @@
       </section>
       <section id="courses" class="screen" aria-labelledby="courses-title" hidden>
         <button class="back" type="button" data-back="home">← Voltar ao início</button>
-        <div class="section-top">
-          <div><span class="eyebrow">Palavras de todo canto ✳</span><h2 id="courses-title" tabindex="-1">Cursos de idiomas</h2></div>
-          <p class="section-intro">Conheça os idiomas da nossa vitrine. Por enquanto, esta página apresenta as opções, sem aulas ou atividades.</p>
+        <div class="course-hero">
+          <div class="section-top">
+            <div><span class="eyebrow">Palavras de todo canto ✳</span><h2 id="courses-title" tabindex="-1">Cursos de idiomas</h2></div>
+            <p class="section-intro">Conheça os idiomas da nossa vitrine. Por enquanto, esta página apresenta as opções, sem aulas ou atividades.</p>
+          </div>
+          <img class="hero-mascot" src="photos/mascote-sentado.svg" alt="Mascote Shih Tzu sentado">
         </div>
-        <img class="mascot-guide" src="photos/mascote-sentado.svg" alt="Mascote Shih Tzu sentado">
         <div class="course-grid">
           <article class="course-card"><span class="course-icon" aria-hidden="true">💬</span><span class="course-greeting" aria-hidden="true">Hello!</span><h3>Inglês</h3><p>Para se comunicar pelo mundo.</p></article>
           <article class="course-card"><span class="course-icon" aria-hidden="true">🌞</span><span class="course-greeting" aria-hidden="true">¡Hola!</span><h3>Espanhol</h3><p>Para descobrir novas culturas.</p></article>
