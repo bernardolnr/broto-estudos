@@ -33,7 +33,8 @@
     button:focus-visible, summary:focus-visible { outline: 3px solid #ec9b3a; outline-offset: 4px; }
     [hidden] { display: none !important; }
     .shell { width: min(1240px, calc(100% - 48px)); margin: auto; }
-    header { display: flex; align-items: center; justify-content: space-between; padding: 26px 0; }
+    header { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; justify-content: space-between; padding: 8px 0; border-radius: 0 0 18px 18px; background: #e5f1d6ed; backdrop-filter: blur(8px); }
+    .header-mascot { flex: none; width: 72px; height: 78px; object-fit: contain; filter: drop-shadow(2px 4px 2px #27473538); }
     .logo { display: inline-flex; align-items: center; gap: 10px; font: 900 30px/1 Fredoka, sans-serif; letter-spacing: -1.8px; }
     .logo-mark { display: grid; place-items: center; width: 37px; height: 37px; color: #f7f6e9; background: #278c55; border-radius: 12px 12px 12px 4px; transform: rotate(-9deg); font-size: 27px; line-height: 1; }
     .header-note, .eyebrow, .tiny-label { font-size: 13px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
@@ -137,7 +138,6 @@
     .course-hero .section-top { display: block; margin: 0; }
     .course-hero .section-intro { margin-top: 22px; }
     .course-hero .hero-mascot { justify-self: end; }
-    .mascot-guide { display: block; width: 116px; height: 137px; margin: 0 0 22px; object-fit: contain; animation: mascot-wave 3s ease-in-out infinite; }
     .settings { display: flex; flex-wrap: wrap; gap: 14px; align-items: end; margin: 6px 0 27px; }
     .setting { display: grid; gap: 8px; font-weight: 800; color: #29583b; }
     .setting select { min-height: 53px; padding: 0 41px 0 16px; border: 2px solid #bed9b4; border-radius: 14px; background: #fffef8; color: #183b2d; font: inherit; cursor: pointer; }
@@ -236,15 +236,21 @@
     @keyframes blob { to { border-radius: 55% 45% 42% 58% / 45% 55% 45% 55%; transform: rotate(-5deg); } }
     @media (max-width: 760px) {
       .shell { width: min(100% - 36px, 520px); }
-      header { padding: 20px 0; }
+      header { padding: 5px 0; }
+      .header-mascot { width: 62px; height: 66px; }
       .header-note { display: none; }
       main { min-height: calc(100vh - 138px); }
-      .hero { grid-template-columns: 1fr; gap: 12px; padding: 54px 0 40px; min-height: 0; text-align: center; }
+      .hero { grid-template-columns: 1fr; gap: 0; padding: 18px 0 18px; min-height: 0; text-align: center; }
       .hero-copy { display: flex; flex-direction: column; align-items: center; }
-      h1 { font-size: clamp(50px, 11vw, 72px); margin: 20px 0 15px; }
-      .lead { font-size: 17px; }
-      .hero-art { min-height: 350px; margin-top: 15px; }
-      .hero-mascot { width: min(85%, 330px); }
+      h1 { font-size: clamp(36px, 9.4vw, 48px); margin: 10px 0; }
+      .lead { font-size: 15px; line-height: 1.4; }
+      .home-choices { gap: 8px; margin-top: 10px; }
+      .home-choices .primary { min-height: 62px; padding: 7px 10px 7px 16px; font-size: 16px; }
+      .home-choices .arrow { width: 42px; height: 42px; }
+      .under-cta { margin-top: 12px; }
+      .hero-art { min-height: 205px; margin-top: 0; }
+      .hero-mascot { width: min(60%, 180px); }
+      .course-hero .hero-mascot { width: min(85%, 330px); }
       .course-hero { grid-template-columns: 1fr; gap: 12px; }
       .course-hero .hero-mascot { justify-self: center; }
       .hero-sticker { width: 68px; height: 68px; border-radius: 19px; font-size: 36px; }
@@ -267,6 +273,15 @@
       .topic { min-height: 235px; }
       .topic-copy { padding: 13px; }
       .topic-copy strong { font-size: 17px; }
+      #topics .section-top { gap: 8px; margin: 16px 0 12px; }
+      #topics .section-intro { font-size: 14px; line-height: 1.35; }
+      #topics .goal-panel { padding: 14px; margin-bottom: 12px; }
+      #topics .goal-panel p { margin-top: 6px; font-size: 13px; line-height: 1.35; }
+      #topics .goal-options button { min-height: 42px; padding: 0 14px; }
+      #topic-search { min-height: 48px; margin: 12px 0 16px; }
+      #topic-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+      #topic-grid .topic { min-height: 132px; }
+      #topic-grid .grade-heading { margin: 6px 0 -3px; font-size: 21px; }
       .lesson-photo { height: 180px; }
       .activity { padding-top: 24px; }
       footer { font-size: 11px; }
@@ -277,8 +292,8 @@
       .category-copy small { font-size: 12px; }
       .subject { padding: 12px; }
       .subject-copy small { font-size: 11px; }
-      .topic-grid { grid-template-columns: 1fr; }
-      .topic { min-height: 250px; }
+      #path-grid { grid-template-columns: 1fr; }
+      #path-grid .topic { min-height: 180px; }
     }
     @media (max-width: 350px) {
       .subject-grid { grid-template-columns: 1fr; }
@@ -294,6 +309,7 @@
     <header>
       <div class="logo" aria-label="Broto"><span class="logo-mark" aria-hidden="true">✳</span>broto<span style="color:#68b76e">.</span></div>
       <span class="header-note">✦ aprender do seu jeito</span>
+      <img class="header-mascot" src="photos/mascote-sentado.svg" alt="" aria-hidden="true">
     </header>
     <main>
       <section id="home" class="hero screen" aria-labelledby="home-title">
@@ -338,7 +354,6 @@
           <div><span class="eyebrow">Sua próxima descoberta</span><h2 id="choose-title" tabindex="-1">O que vamos estudar?</h2></div>
           <p class="section-intro">Sua série aparece primeiro, mas você pode explorar todas as matérias e os temas de outros anos.</p>
         </div>
-        <img class="mascot-guide" src="photos/mascote-sentado.svg" alt="Mascote Shih Tzu sentado">
         <div class="settings">
           <label class="setting" for="grade"><span>Sua série</span>
             <select id="grade">
@@ -362,7 +377,6 @@
           <div><span class="eyebrow">Escolha seu caminho</span><h2 id="topics-title" tabindex="-1"></h2></div>
           <p id="topics-intro" class="section-intro">Temas disponíveis por ano. São aulas curtas, não o currículo completo da BNCC.</p>
         </div>
-        <img class="mascot-guide" src="photos/mascote-sentado.svg" alt="Mascote Shih Tzu sentado">
         <div id="goal-panel" class="goal-panel">
           <span id="goal-label" class="tiny-label">Primeiro, escolha sua nota alvo</span>
           <div class="goal-options" role="group" aria-labelledby="goal-label">
@@ -394,7 +408,6 @@
         <div id="lesson-photo" class="lesson-photo" role="img"></div>
         <span id="lesson-tag" class="lesson-tag"></span>
         <h2 id="lesson-title" tabindex="-1"></h2>
-        <img class="mascot-guide" src="photos/mascote-sentado.svg" alt="Mascote Shih Tzu sentado">
         <div class="lesson-content">
           <div id="lesson-body"></div>
           <h3>Guarde estas ideias ✳</h3>
@@ -409,7 +422,6 @@
           <span id="step" class="step"></span>
         </div>
         <div class="progress" aria-hidden="true"><span id="progress"></span></div>
-        <img class="mascot-guide" src="photos/mascote-sentado.svg" alt="Mascote Shih Tzu sentado">
         <div class="quiz-card">
           <span id="study-label" class="eyebrow"></span>
           <div id="question-view">
