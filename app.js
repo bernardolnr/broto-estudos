@@ -8,6 +8,16 @@ const normalizeAnswer = text => normalize(text.replace(/à/gi, "a-grave"));
 const fundamental = ["Português", "Matemática", "História", "Geografia", "Ciências", "Inglês", "Artes", "Educação Física", "Redação"];
 const medio = ["Português", "Matemática", "História", "Geografia", "Biologia", "Física", "Química", "Inglês", "Literatura", "Redação", "Espanhol", "Filosofia", "Sociologia", "Artes", "Educação Física"];
 const grades = ["f6", "f7", "f8", "f9", "m1", "m2", "m3"];
+const categories = [
+  { name: "Linguagens", icon: "✎", description: "Ler, criar e se expressar", names: ["Português", "Inglês", "Espanhol", "Literatura", "Redação", "Artes", "Educação Física"] },
+  { name: "Ciências da Natureza", icon: "✳", description: "Investigar a vida e o mundo", names: ["Ciências", "Biologia", "Física", "Química"] },
+  { name: "Matemática", icon: "✦", description: "Descobrir padrões e soluções", names: ["Matemática"] },
+  { name: "Ciências Humanas", icon: "◎", description: "Entender pessoas e lugares", names: ["História", "Geografia", "Filosofia", "Sociologia"] }
+];
+console.assert(categories.flatMap(category => category.names).length === subjects.length &&
+  new Set(categories.flatMap(category => category.names)).size === subjects.length &&
+  categories.every(category => category.names.every(name => subjects.some(s => s.name === name))),
+  "Confira a organização das matérias por categoria.");
 let grade = "f6", goal = null, topicGrade = "f6", topicIndex = 0;
 let subjectIndex = 0, selectedTopic = null, day = 0, round = 0, questionIndex = 0, score = 0, questions = [];
 // shortcut: progresso só neste navegador, migrar para contas quando houver autenticação.
@@ -95,18 +105,35 @@ function isDone(step) {
 }
 
 function renderSubjects() {
+  const closed = new Set([...$("subjects").querySelectorAll(".subject-group:not([open])")].map(group => group.dataset.category));
   $("subjects").replaceChildren();
-  subjects.forEach((subject, index) => {
-    const button = document.createElement("button");
-    button.type = "button";
-    button.className = "subject";
-    button.style.setProperty("--i", index);
-    photoStyle(button, index, topicsFor(index)[0], grades.indexOf(grade) * 3);
-    button.innerHTML = `<span class="subject-icon" aria-hidden="true">${subject.icon}</span>
-      <span class="subject-title">${subject.name}</span>
-      <span class="subject-arrow" aria-hidden="true">↗</span>`;
-    button.addEventListener("click", () => openSubject(index));
-    $("subjects").append(button);
+  categories.forEach(category => {
+    const group = document.createElement("details");
+    group.className = "subject-group";
+    group.dataset.category = category.name;
+    group.open = !closed.has(category.name);
+    const heading = document.createElement("summary");
+    heading.innerHTML = `<span class="category-icon" aria-hidden="true">${category.icon}</span>
+      <span class="category-copy"><h3>${category.name}</h3><small>${category.description} · ${category.names.length} ${category.names.length === 1 ? "matéria" : "matérias"}</small></span>
+      <span class="category-toggle" aria-hidden="true">⌄</span>`;
+    const grid = document.createElement("div");
+    grid.className = "subject-grid";
+    category.names.forEach(name => {
+      const index = subjects.findIndex(subject => subject.name === name);
+      const subject = subjects[index];
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "subject";
+      button.style.setProperty("--i", index);
+      photoStyle(button, index, topicsFor(index)[0], grades.indexOf(grade) * 3);
+      button.innerHTML = `<span class="subject-icon" aria-hidden="true">${subject.icon}</span>
+        <span class="subject-copy"><small>Explorar os temas</small><span class="subject-title">${subject.name}</span></span>
+        <span class="subject-arrow" aria-hidden="true">↗</span>`;
+      button.addEventListener("click", () => openSubject(index));
+      grid.append(button);
+    });
+    group.append(heading, grid);
+    $("subjects").append(group);
   });
 }
 
