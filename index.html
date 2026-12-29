@@ -77,10 +77,7 @@
       background: #e0efc5; transform: rotate(14deg); z-index: -2; animation: blob 8s ease-in-out infinite alternate;
     }
     .hero-art::after { content: ""; position: absolute; width: 80%; aspect-ratio: 1; border: 2px dashed #86bb86; border-radius: 50%; z-index: -1; animation: orbit 70s linear infinite; }
-    .hero-mascot { width: min(85%, 450px); aspect-ratio: 1; object-fit: contain; filter: drop-shadow(12px 17px 0 #acd09b); animation: mascot-wave 3s ease-in-out infinite; }
-    .mascot-speech { position: absolute; top: 5%; right: -1%; z-index: 3; max-width: 175px; padding: 15px 20px; border: 3px solid #a4cfa4; border-radius: 22px 22px 6px 22px; background: #fffdf4; color: #215b39; box-shadow: 0 7px 0 #b6d9a7; font: 600 22px/1.15 Fredoka, sans-serif; text-align: center; animation: speech-pop 4s ease-in-out infinite; }
-    .mascot-speech::after { content: ""; position: absolute; bottom: -12px; left: 25px; width: 17px; height: 17px; border-right: 3px solid #a4cfa4; border-bottom: 3px solid #a4cfa4; background: #fffdf4; transform: rotate(45deg); }
-    .mascot-speech:hover { background: #f1fbdc; }
+    .hero-mascot { width: min(100%, 550px); height: auto; object-fit: contain; filter: drop-shadow(12px 17px 0 #acd09b); animation: mascot-wave 3s ease-in-out infinite; }
     .hero-sticker { position: absolute; z-index: 2; display: grid; place-items: center; width: 105px; height: 105px; border: 4px solid #fffdf4; border-radius: 28px; background: #f8d788; box-shadow: 0 12px 18px #24492d24; font-size: 55px; animation: float 4s ease-in-out infinite; }
     .hero-sticker.book { left: 0; bottom: 10%; transform: rotate(-15deg); }
     .hero-sticker.world { right: 3%; bottom: 6%; background: #d7d5f0; transform: rotate(13deg); animation-delay: -2s; }
@@ -136,10 +133,7 @@
     .course-greeting { position: absolute; top: 23px; right: 20px; padding: 6px 12px; border-radius: 17px 17px 17px 5px; background: #fffdf4e8; color: #215b39; font: 600 17px Fredoka, sans-serif; transform: rotate(5deg); }
     .course-card h3 { margin: 0 0 5px; font-size: 33px; }
     .course-card p { margin-bottom: 0; color: #e5f4e4; line-height: 1.4; }
-    .mascot-guide { display: flex; align-items: center; gap: 16px; width: min(100%, 420px); margin: 0 0 26px; padding: 7px 19px 7px 8px; border: 2px solid #b9d9af; border-radius: 50px; background: #fffdf4; box-shadow: 0 6px 0 #c8ddc1; color: #215b39; font: 600 19px Fredoka, sans-serif; text-align: left; transition: transform .2s; }
-    .mascot-guide:hover { transform: translateY(-3px); }
-    .mascot-guide img { width: 106px; height: 76px; object-fit: contain; animation: mascot-wave 3s ease-in-out infinite; }
-    .mascot-guide span { flex: 1; }
+    .mascot-guide { display: block; width: 116px; height: 137px; margin: 0 0 22px; object-fit: contain; animation: mascot-wave 3s ease-in-out infinite; }
     .settings { display: flex; flex-wrap: wrap; gap: 14px; align-items: end; margin: 6px 0 27px; }
     .setting { display: grid; gap: 8px; font-weight: 800; color: #29583b; }
     .setting select { min-height: 53px; padding: 0 41px 0 16px; border: 2px solid #bed9b4; border-radius: 14px; background: #fffef8; color: #183b2d; font: inherit; cursor: pointer; }
@@ -235,7 +229,6 @@
     @keyframes enter { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
     @keyframes float { 50% { translate: 0 -13px; } }
     @keyframes mascot-wave { 50% { transform: translateY(-9px) rotate(4deg); } }
-    @keyframes speech-pop { 0%, 12%, 100% { transform: scale(.94) rotate(3deg); } 25%, 85% { transform: scale(1) rotate(-2deg); } }
     @keyframes blob { to { border-radius: 55% 45% 42% 58% / 45% 55% 45% 55%; transform: rotate(-5deg); } }
     @media (max-width: 760px) {
       .shell { width: min(100% - 36px, 520px); }
@@ -247,8 +240,7 @@
       h1 { font-size: clamp(50px, 11vw, 72px); margin: 20px 0 15px; }
       .lead { font-size: 17px; }
       .hero-art { min-height: 350px; margin-top: 15px; }
-      .hero-mascot { width: min(85%, 300px); }
-      .mascot-speech { right: 0; top: 0; max-width: 135px; padding: 10px; font-size: 17px; }
+      .hero-mascot { width: min(85%, 330px); }
       .hero-sticker { width: 68px; height: 68px; border-radius: 19px; font-size: 36px; }
       .hero-spark { font-size: 45px; }
       .section-top { align-items: start; flex-direction: column; margin-top: 30px; }
@@ -311,10 +303,9 @@
         </div>
         <div class="hero-art">
           <div class="hero-spark" aria-hidden="true">✳</div>
-          <img class="hero-mascot" src="photos/mascote-passeio.svg" alt="Desenho do mascote do Broto, um Shih Tzu preto, branco e marrom caminhando de perfil com a patinha levantada.">
+          <img class="hero-mascot" src="photos/mascote-sentado.svg" alt="Mascote do Broto: Shih Tzu preto, branco e marrom sentado de frente, com as patinhas à mostra.">
           <div class="hero-sticker book" aria-hidden="true">📚</div>
           <div class="hero-sticker world" aria-hidden="true">🌎</div>
-          <button class="mascot-speech" type="button" aria-label="Ouvir o mascote dizer: Vamos aprender!">Vamos aprender! 🔊</button>
         </div>
       </section>
       <section id="courses" class="screen" aria-labelledby="courses-title" hidden>
@@ -323,7 +314,7 @@
           <div><span class="eyebrow">Palavras de todo canto ✳</span><h2 id="courses-title" tabindex="-1">Cursos de idiomas</h2></div>
           <p class="section-intro">Conheça os idiomas da nossa vitrine. Por enquanto, esta página apresenta as opções, sem aulas ou atividades.</p>
         </div>
-        <button class="mascot-guide" type="button" aria-label="Ouvir o mascote dizer: Vamos aprender!"><img src="photos/mascote-passeio.svg" alt=""><span>Vamos aprender! 🔊</span></button>
+        <img class="mascot-guide" src="photos/mascote-sentado.svg" alt="Mascote Shih Tzu sentado">
         <div class="course-grid">
           <article class="course-card"><span class="course-icon" aria-hidden="true">💬</span><span class="course-greeting" aria-hidden="true">Hello!</span><h3>Inglês</h3><p>Para se comunicar pelo mundo.</p></article>
           <article class="course-card"><span class="course-icon" aria-hidden="true">🌞</span><span class="course-greeting" aria-hidden="true">¡Hola!</span><h3>Espanhol</h3><p>Para descobrir novas culturas.</p></article>
@@ -339,7 +330,7 @@
           <div><span class="eyebrow">Sua próxima descoberta</span><h2 id="choose-title" tabindex="-1">O que vamos estudar?</h2></div>
           <p class="section-intro">Sua série aparece primeiro, mas você pode explorar todas as matérias e os temas de outros anos.</p>
         </div>
-        <button class="mascot-guide" type="button" aria-label="Ouvir o mascote dizer: Vamos aprender!"><img src="photos/mascote-passeio.svg" alt=""><span>Vamos aprender! 🔊</span></button>
+        <img class="mascot-guide" src="photos/mascote-sentado.svg" alt="Mascote Shih Tzu sentado">
         <div class="settings">
           <label class="setting" for="grade"><span>Sua série</span>
             <select id="grade">
@@ -363,7 +354,7 @@
           <div><span class="eyebrow">Escolha seu caminho</span><h2 id="topics-title" tabindex="-1"></h2></div>
           <p id="topics-intro" class="section-intro">Temas disponíveis por ano. São aulas curtas, não o currículo completo da BNCC.</p>
         </div>
-        <button class="mascot-guide" type="button" aria-label="Ouvir o mascote dizer: Vamos aprender!"><img src="photos/mascote-passeio.svg" alt=""><span>Vamos aprender! 🔊</span></button>
+        <img class="mascot-guide" src="photos/mascote-sentado.svg" alt="Mascote Shih Tzu sentado">
         <div id="goal-panel" class="goal-panel">
           <span id="goal-label" class="tiny-label">Primeiro, escolha sua nota alvo</span>
           <div class="goal-options" role="group" aria-labelledby="goal-label">
@@ -395,7 +386,7 @@
         <div id="lesson-photo" class="lesson-photo" role="img"></div>
         <span id="lesson-tag" class="lesson-tag"></span>
         <h2 id="lesson-title" tabindex="-1"></h2>
-        <button class="mascot-guide" type="button" aria-label="Ouvir o mascote dizer: Vamos aprender!"><img src="photos/mascote-passeio.svg" alt=""><span>Vamos aprender! 🔊</span></button>
+        <img class="mascot-guide" src="photos/mascote-sentado.svg" alt="Mascote Shih Tzu sentado">
         <div class="lesson-content">
           <div id="lesson-body"></div>
           <h3>Guarde estas ideias ✳</h3>
@@ -410,7 +401,7 @@
           <span id="step" class="step"></span>
         </div>
         <div class="progress" aria-hidden="true"><span id="progress"></span></div>
-        <button class="mascot-guide" type="button" aria-label="Ouvir o mascote dizer: Vamos aprender!"><img src="photos/mascote-passeio.svg" alt=""><span>Vamos aprender! 🔊</span></button>
+        <img class="mascot-guide" src="photos/mascote-sentado.svg" alt="Mascote Shih Tzu sentado">
         <div class="quiz-card">
           <span id="study-label" class="eyebrow"></span>
           <div id="question-view">
