@@ -61,8 +61,13 @@
     .primary:hover .arrow { transform: translateX(4px) rotate(-8deg); }
     .primary:active { transform: translateY(5px); box-shadow: 0 3px 0 #145d38; }
     .arrow { display: grid; place-items: center; width: 45px; height: 45px; border-radius: 12px; background: #fff; color: #20834e; font-size: 26px; line-height: 1; transition: transform .25s; }
-    #start { width: min(100%, 365px); min-height: 86px; justify-content: space-between; padding: 11px 12px 11px 29px; border-radius: 23px; font-size: 22px; }
-    #start .arrow { width: 59px; height: 59px; border-radius: 17px; font-size: 33px; }
+    .home-choices { display: grid; gap: 14px; width: min(100%, 390px); margin-top: 22px; }
+    .home-choices .primary { width: 100%; min-height: 82px; margin: 0; justify-content: space-between; padding: 11px 12px 11px 23px; border-radius: 23px; font-size: 19px; text-align: left; }
+    .home-choices .arrow { flex: none; width: 54px; height: 54px; border-radius: 17px; font-size: 30px; }
+    .home-choices .secondary { border: 2px solid #87b787; background: #fffdf4; color: #215b39; box-shadow: 0 8px 0 #b8d3ac, 0 18px 25px #275a3329; }
+    .home-choices .secondary .arrow { background: #dcefc8; }
+    .home-choices .secondary:hover { background: #eff9e6; box-shadow: 0 11px 0 #b8d3ac, 0 21px 25px #275a3329; }
+    .home-choices .secondary:active { box-shadow: 0 3px 0 #b8d3ac; }
     .under-cta { margin: 26px 0 0; color: #678275; font-size: 13px; font-weight: 700; }
     .hero-art { position: relative; display: grid; place-items: center; min-height: 510px; isolation: isolate; }
     .hero-art::before {
@@ -111,6 +116,14 @@
     .subject-arrow { position: absolute; right: 18px; top: 20px; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: #ffffffd9; color: #21834d; font-size: 21px; transition: transform .25s; }
     .subject:hover .subject-icon { animation: wiggle .55s ease-in-out; }
     .subject:hover .subject-arrow { transform: rotate(45deg) scale(1.1); }
+    .course-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; padding-bottom: 65px; }
+    .course-card { display: flex; flex-direction: column; align-items: flex-start; min-height: 285px; padding: 27px; border: 2px solid #dce8d4; border-radius: 27px; background: #fffdf4; box-shadow: 0 7px 0 #c8ddc1; }
+    .course-card:nth-child(2) { background: #f9eedc; }
+    .course-card:nth-child(3) { background: #e8eceb; }
+    .course-symbol { display: grid; place-items: center; width: 77px; height: 77px; border-radius: 22px; background: #e4f1d4; font: 600 29px Fredoka, sans-serif; }
+    .course-card h3 { margin: auto 0 5px; font-size: 31px; }
+    .course-card p { margin-bottom: 15px; color: #597064; }
+    .course-status { padding: 7px 12px; border-radius: 20px; background: #dcefc8; color: #215b39; font-size: 12px; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; }
     .settings { display: flex; flex-wrap: wrap; gap: 14px; align-items: end; margin: 6px 0 27px; }
     .setting { display: grid; gap: 8px; font-weight: 800; color: #29583b; }
     .setting select { min-height: 53px; padding: 0 41px 0 16px; border: 2px solid #bed9b4; border-radius: 14px; background: #fffef8; color: #183b2d; font: inherit; cursor: pointer; }
@@ -227,6 +240,9 @@
       .subject-icon { width: 43px; height: 43px; border-radius: 13px; font-size: 23px; }
       .subject-title { font-size: clamp(17px, 4.4vw, 23px); }
       .subject-arrow { right: 11px; top: 13px; width: 28px; height: 28px; font-size: 17px; }
+      .course-grid { grid-template-columns: 1fr; gap: 14px; }
+      .course-card { min-height: 190px; }
+      .course-symbol { width: 58px; height: 58px; font-size: 24px; }
       .topic-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
       .topic { min-height: 235px; }
       .topic-copy { padding: 13px; }
@@ -263,8 +279,11 @@
         <div class="hero-copy">
           <span class="eyebrow">Oi, que bom te ver por aqui!</span>
           <h1 id="home-title">E se a próxima grande descoberta for <em>sua?</em></h1>
-          <p class="lead">Tem um mundo inteiro para explorar. Escolha uma matéria, siga sua curiosidade e veja até onde ela pode te levar.</p>
-          <button id="start" class="primary" type="button">Vamos começar <span class="arrow" aria-hidden="true">→</span></button>
+          <p class="lead">Escolha seu caminho: prepare-se para as provas ou descubra os idiomas que vêm por aí.</p>
+          <div class="home-choices">
+            <button id="start" class="primary" type="button">Estudar matérias para provas <span class="arrow" aria-hidden="true">→</span></button>
+            <button id="courses-start" class="primary secondary" type="button">Explorar cursos de idiomas <span class="arrow" aria-hidden="true">→</span></button>
+          </div>
           <p class="under-cta">✳ No seu ritmo, do seu jeito.</p>
         </div>
         <div class="hero-art" aria-hidden="true">
@@ -272,6 +291,18 @@
           <div class="hero-photo"></div>
           <div class="hero-sticker book">📚</div>
           <div class="hero-sticker world">🌎</div>
+        </div>
+      </section>
+      <section id="courses" class="screen" aria-labelledby="courses-title" hidden>
+        <button class="back" type="button" data-back="home">← Voltar ao início</button>
+        <div class="section-top">
+          <div><span class="eyebrow">Uma novidade está chegando</span><h2 id="courses-title" tabindex="-1">Cursos de idiomas</h2></div>
+          <p class="section-intro">Conheça os idiomas planejados para o Broto. As aulas ainda não estão disponíveis.</p>
+        </div>
+        <div class="course-grid">
+          <article class="course-card"><span class="course-symbol" aria-hidden="true">EN</span><h3>Inglês</h3><p>Para se comunicar pelo mundo.</p><span class="course-status">Em breve</span></article>
+          <article class="course-card"><span class="course-symbol" aria-hidden="true">ES</span><h3>Espanhol</h3><p>Para descobrir novas culturas.</p><span class="course-status">Em breve</span></article>
+          <article class="course-card"><span class="course-symbol" aria-hidden="true">FR</span><h3>Francês</h3><p>Para ampliar seus horizontes.</p><span class="course-status">Em breve</span></article>
         </div>
       </section>
       <section id="choose" class="screen" aria-labelledby="choose-title" hidden>

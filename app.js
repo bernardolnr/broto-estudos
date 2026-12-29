@@ -42,10 +42,10 @@ function save(key, value) {
 }
 
 function show(id) {
-  for (const screen of ["home", "choose", "topics", "lesson", "study"]) $(screen).hidden = screen !== id;
+  for (const screen of ["home", "courses", "choose", "topics", "lesson", "study"]) $(screen).hidden = screen !== id;
   window.scrollTo(0, 0);
   if (id === "choose") renderContinue();
-  const heading = { choose: "choose-title", topics: "topics-title", lesson: "lesson-title", study: "study-title" }[id];
+  const heading = { courses: "courses-title", choose: "choose-title", topics: "topics-title", lesson: "lesson-title", study: "study-title" }[id];
   if (heading) $(heading).focus();
 }
 
@@ -408,6 +408,7 @@ $("grade").addEventListener("change", () => {
 });
 renderSubjects();
 $("start").addEventListener("click", () => show("choose"));
+$("courses-start").addEventListener("click", () => show("courses"));
 $("continue").addEventListener("click", () => {
   if (!last) return;
   const index = subjects.findIndex(s => s.name === last.subject);
