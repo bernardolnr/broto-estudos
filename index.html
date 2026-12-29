@@ -62,7 +62,9 @@
     .primary:active { transform: translateY(5px); box-shadow: 0 3px 0 #145d38; }
     .arrow { display: grid; place-items: center; width: 45px; height: 45px; border-radius: 12px; background: #fff; color: #20834e; font-size: 26px; line-height: 1; transition: transform .25s; }
     .home-choices { display: grid; gap: 14px; width: min(100%, 390px); margin-top: 22px; }
-    .home-choices .primary { width: 100%; min-height: 82px; margin: 0; justify-content: space-between; padding: 11px 12px 11px 23px; border-radius: 23px; font-size: 19px; text-align: left; }
+    .home-choices .primary { width: 100%; min-height: 82px; margin: 0; justify-content: space-between; gap: 12px; padding: 11px 12px 11px 21px; border-radius: 23px; font-size: 19px; text-align: left; }
+    .home-choice-icon { flex: none; font-size: 29px; }
+    .home-choice-label { flex: 1; }
     .home-choices .arrow { flex: none; width: 54px; height: 54px; border-radius: 17px; font-size: 30px; }
     .home-choices .secondary { border: 2px solid #87b787; background: #fffdf4; color: #215b39; box-shadow: 0 8px 0 #b8d3ac, 0 18px 25px #275a3329; }
     .home-choices .secondary .arrow { background: #dcefc8; }
@@ -116,14 +118,25 @@
     .subject-arrow { position: absolute; right: 18px; top: 20px; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: #ffffffd9; color: #21834d; font-size: 21px; transition: transform .25s; }
     .subject:hover .subject-icon { animation: wiggle .55s ease-in-out; }
     .subject:hover .subject-arrow { transform: rotate(45deg) scale(1.1); }
-    .course-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; padding-bottom: 65px; }
-    .course-card { display: flex; flex-direction: column; align-items: flex-start; min-height: 285px; padding: 27px; border: 2px solid #dce8d4; border-radius: 27px; background: #fffdf4; box-shadow: 0 7px 0 #c8ddc1; }
-    .course-card:nth-child(2) { background: #f9eedc; }
-    .course-card:nth-child(3) { background: #e8eceb; }
-    .course-symbol { display: grid; place-items: center; width: 77px; height: 77px; border-radius: 22px; background: #e4f1d4; font: 600 29px Fredoka, sans-serif; }
-    .course-card h3 { margin: auto 0 5px; font-size: 31px; }
-    .course-card p { margin-bottom: 15px; color: #597064; }
-    .course-status { padding: 7px 12px; border-radius: 20px; background: #dcefc8; color: #215b39; font-size: 12px; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; }
+    .course-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; padding-bottom: 65px; }
+    .course-card {
+      position: relative; isolation: isolate; display: flex; flex-direction: column; align-items: flex-start; min-height: 300px; overflow: hidden;
+      padding: 27px; border: 2px solid #dce8d4; border-radius: 27px;
+      background: radial-gradient(#ffffff8c 1.4px, transparent 1.5px) 0 0 / 18px 18px,
+        repeating-linear-gradient(135deg, transparent 0 16px, #ffffff38 17px 18px, transparent 19px 34px), var(--course-color, #e3f2d5);
+      box-shadow: 0 7px 0 #c8ddc1, 0 17px 25px #245b3812;
+    }
+    .course-card::after { content: ""; position: absolute; z-index: -1; right: -48px; top: -65px; width: 190px; aspect-ratio: 1; border: 2px dashed #4c955b55; border-radius: 50%; transform: rotate(15deg); }
+    .course-card:nth-child(2) { --course-color: #faeac9; }
+    .course-card:nth-child(3) { --course-color: #e6e3f5; }
+    .course-card:nth-child(4) { --course-color: #f9e2d9; }
+    .course-card:nth-child(5) { --course-color: #d9edf0; }
+    .course-card:nth-child(6) { --course-color: #f4ecd1; }
+    .course-icon, .course-greeting, .course-card h3, .course-card p { position: relative; z-index: 1; }
+    .course-icon { display: grid; place-items: center; width: 80px; height: 80px; border: 3px solid #fffdf4; border-radius: 22px; background: #ffffff9c; box-shadow: 5px 7px 0 #245b3817; font-size: 43px; transform: rotate(-7deg); }
+    .course-greeting { align-self: flex-end; margin: -38px 2px 0 85px; padding: 6px 12px; border: 1px solid #ffffffb5; border-radius: 17px 17px 17px 5px; background: #fffdf4d9; color: #215b39; font: 600 17px Fredoka, sans-serif; transform: rotate(5deg); }
+    .course-card h3 { margin: auto 0 5px; font-size: 33px; }
+    .course-card p { margin-bottom: 0; color: #385647; line-height: 1.5; }
     .settings { display: flex; flex-wrap: wrap; gap: 14px; align-items: end; margin: 6px 0 27px; }
     .setting { display: grid; gap: 8px; font-weight: 800; color: #29583b; }
     .setting select { min-height: 53px; padding: 0 41px 0 16px; border: 2px solid #bed9b4; border-radius: 14px; background: #fffef8; color: #183b2d; font: inherit; cursor: pointer; }
@@ -241,8 +254,7 @@
       .subject-title { font-size: clamp(17px, 4.4vw, 23px); }
       .subject-arrow { right: 11px; top: 13px; width: 28px; height: 28px; font-size: 17px; }
       .course-grid { grid-template-columns: 1fr; gap: 14px; }
-      .course-card { min-height: 190px; }
-      .course-symbol { width: 58px; height: 58px; font-size: 24px; }
+      .course-card { min-height: 235px; }
       .topic-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
       .topic { min-height: 235px; }
       .topic-copy { padding: 13px; }
@@ -279,10 +291,10 @@
         <div class="hero-copy">
           <span class="eyebrow">Oi, que bom te ver por aqui!</span>
           <h1 id="home-title">E se a próxima grande descoberta for <em>sua?</em></h1>
-          <p class="lead">Escolha seu caminho: prepare-se para as provas ou descubra os idiomas que vêm por aí.</p>
+          <p class="lead">Escolha seu caminho: prepare-se para as provas ou explore novos idiomas.</p>
           <div class="home-choices">
-            <button id="start" class="primary" type="button">Estudar matérias para provas <span class="arrow" aria-hidden="true">→</span></button>
-            <button id="courses-start" class="primary secondary" type="button">Explorar cursos de idiomas <span class="arrow" aria-hidden="true">→</span></button>
+            <button id="start" class="primary" type="button"><span class="home-choice-icon" aria-hidden="true">📚</span><span class="home-choice-label">Estudar matérias para provas</span><span class="arrow" aria-hidden="true">→</span></button>
+            <button id="courses-start" class="primary secondary" type="button"><span class="home-choice-icon" aria-hidden="true">🗣️</span><span class="home-choice-label">Explorar cursos de idiomas</span><span class="arrow" aria-hidden="true">→</span></button>
           </div>
           <p class="under-cta">✳ No seu ritmo, do seu jeito.</p>
         </div>
@@ -296,13 +308,16 @@
       <section id="courses" class="screen" aria-labelledby="courses-title" hidden>
         <button class="back" type="button" data-back="home">← Voltar ao início</button>
         <div class="section-top">
-          <div><span class="eyebrow">Uma novidade está chegando</span><h2 id="courses-title" tabindex="-1">Cursos de idiomas</h2></div>
-          <p class="section-intro">Conheça os idiomas planejados para o Broto. As aulas ainda não estão disponíveis.</p>
+          <div><span class="eyebrow">Palavras de todo canto ✳</span><h2 id="courses-title" tabindex="-1">Cursos de idiomas</h2></div>
+          <p class="section-intro">Conheça os idiomas da nossa vitrine. Por enquanto, esta página apresenta as opções, sem aulas ou atividades.</p>
         </div>
         <div class="course-grid">
-          <article class="course-card"><span class="course-symbol" aria-hidden="true">EN</span><h3>Inglês</h3><p>Para se comunicar pelo mundo.</p><span class="course-status">Em breve</span></article>
-          <article class="course-card"><span class="course-symbol" aria-hidden="true">ES</span><h3>Espanhol</h3><p>Para descobrir novas culturas.</p><span class="course-status">Em breve</span></article>
-          <article class="course-card"><span class="course-symbol" aria-hidden="true">FR</span><h3>Francês</h3><p>Para ampliar seus horizontes.</p><span class="course-status">Em breve</span></article>
+          <article class="course-card"><span class="course-icon" aria-hidden="true">💬</span><span class="course-greeting" aria-hidden="true">Hello!</span><h3>Inglês</h3><p>Para se comunicar pelo mundo.</p></article>
+          <article class="course-card"><span class="course-icon" aria-hidden="true">🌞</span><span class="course-greeting" aria-hidden="true">¡Hola!</span><h3>Espanhol</h3><p>Para descobrir novas culturas.</p></article>
+          <article class="course-card"><span class="course-icon" aria-hidden="true">🥐</span><span class="course-greeting" aria-hidden="true">Bonjour!</span><h3>Francês</h3><p>Para ampliar seus horizontes.</p></article>
+          <article class="course-card"><span class="course-icon" aria-hidden="true">🍝</span><span class="course-greeting" aria-hidden="true">Ciao!</span><h3>Italiano</h3><p>Palavras que soam familiares.</p></article>
+          <article class="course-card"><span class="course-icon" aria-hidden="true">🌊</span><span class="course-greeting" aria-hidden="true">Ola!</span><h3>Galego</h3><p>Uma língua vizinha do português.</p></article>
+          <article class="course-card"><span class="course-icon" aria-hidden="true">🌻</span><span class="course-greeting" aria-hidden="true">Bon dia!</span><h3>Catalão</h3><p>Outro idioma para conhecer a Península Ibérica.</p></article>
         </div>
       </section>
       <section id="choose" class="screen" aria-labelledby="choose-title" hidden>
