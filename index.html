@@ -34,6 +34,7 @@
     [hidden] { display: none !important; }
     .shell { width: min(1240px, calc(100% - 48px)); margin: auto; }
     header { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; justify-content: space-between; padding: 8px 0; border-radius: 0 0 18px 18px; background: #e5f1d6ed; backdrop-filter: blur(8px); }
+    picture { display: contents; }
     .header-mascot { flex: none; width: 72px; height: 78px; object-fit: contain; filter: drop-shadow(2px 4px 2px #27473538); }
     .logo { display: inline-flex; align-items: center; gap: 10px; font: 900 30px/1 Fredoka, sans-serif; letter-spacing: -1.8px; }
     .logo-mark { display: grid; place-items: center; width: 37px; height: 37px; color: #f7f6e9; background: #278c55; border-radius: 12px 12px 12px 4px; transform: rotate(-9deg); font-size: 27px; line-height: 1; }
@@ -72,13 +73,13 @@
     .home-choices .secondary:hover { background: #eff9e6; box-shadow: 0 11px 0 #b8d3ac, 0 21px 25px #275a3329; }
     .home-choices .secondary:active { box-shadow: 0 3px 0 #b8d3ac; }
     .under-cta { margin: 26px 0 0; color: #678275; font-size: 13px; font-weight: 700; }
-    .hero-art { position: relative; display: grid; place-items: center; min-height: 510px; isolation: isolate; }
+    .hero-art { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); place-items: center; min-width: 0; min-height: 510px; isolation: isolate; }
     .hero-art::before {
       content: ""; position: absolute; width: min(100%, 520px); aspect-ratio: 1; border-radius: 48% 52% 60% 40% / 48% 45% 55% 52%;
       background: #e0efc5; transform: rotate(14deg); z-index: -2; animation: blob 8s ease-in-out infinite alternate;
     }
     .hero-art::after { content: ""; position: absolute; width: 80%; aspect-ratio: 1; border: 2px dashed #86bb86; border-radius: 50%; z-index: -1; animation: orbit 70s linear infinite; }
-    .hero-mascot { width: min(100%, 550px); height: auto; object-fit: contain; filter: drop-shadow(12px 17px 0 #acd09b); animation: mascot-wave 3s ease-in-out infinite; }
+    .hero-mascot { width: min(100%, 550px); height: auto; aspect-ratio: 600 / 708; object-fit: contain; filter: drop-shadow(0 14px 9px #35542a38); }
     .hero-sticker { position: absolute; z-index: 2; display: grid; place-items: center; width: 105px; height: 105px; border: 4px solid #fffdf4; border-radius: 28px; background: #f8d788; box-shadow: 0 12px 18px #24492d24; font-size: 55px; animation: float 4s ease-in-out infinite; }
     .hero-sticker.book { left: 0; bottom: 10%; transform: rotate(-15deg); }
     .hero-sticker.world { right: 3%; bottom: 6%; background: #d7d5f0; transform: rotate(13deg); animation-delay: -2s; }
@@ -232,8 +233,13 @@
     footer { display: flex; justify-content: space-between; gap: 16px; padding: 23px 0 30px; border-top: 1px solid #dce5d3; color: #698275; font-size: 13px; font-weight: 700; }
     @keyframes enter { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
     @keyframes float { 50% { translate: 0 -13px; } }
-    @keyframes mascot-wave { 50% { transform: translateY(-9px) rotate(4deg); } }
     @keyframes blob { to { border-radius: 55% 45% 42% 58% / 45% 55% 45% 55%; transform: rotate(-5deg); } }
+    @media (min-width: 761px) and (max-height: 900px) {
+      .hero { padding: 12px 0 20px; }
+      h1 { font-size: clamp(45px, 7.8vh, 70px); margin: 15px 0; }
+      .hero-art .hero-mascot { max-width: 68vh; }
+      .home-choices .primary { min-height: 70px; padding-block: 7px; }
+    }
     @media (max-width: 760px) {
       .shell { width: min(100% - 36px, 520px); }
       header { padding: 5px 0; }
@@ -248,8 +254,9 @@
       .home-choices .primary { min-height: 62px; padding: 7px 10px 7px 16px; font-size: 16px; }
       .home-choices .arrow { width: 42px; height: 42px; }
       .under-cta { margin-top: 12px; }
-      .hero-art { min-height: 205px; margin-top: 0; }
-      .hero-mascot { width: min(60%, 180px); }
+      .hero-art { min-height: 0; margin-top: 10px; }
+      .hero-art::before, .hero-art::after { width: min(76%, 26svh); }
+      .hero-mascot { width: min(60%, 26svh, 225px); }
       .course-hero .hero-mascot { width: min(85%, 330px); }
       .course-hero { grid-template-columns: 1fr; gap: 12px; }
       .course-hero .hero-mascot { justify-self: center; }
@@ -286,6 +293,15 @@
       .activity { padding-top: 24px; }
       footer { font-size: 11px; }
     }
+    @media (max-width: 760px) and (max-height: 710px) {
+      .hero { padding: 5px 0; }
+      #home .under-cta, #home .eyebrow { display: none; }
+      .hero-art { margin-top: 12px; }
+      .hero-art .hero-mascot { max-width: 24svh; }
+      .hero-sticker { width: 52px; height: 52px; font-size: 28px; }
+      .lead { margin-bottom: 6px; }
+      h1 { font-size: 32px; }
+    }
     @media (max-width: 390px) {
       .subject-group { padding: 12px; }
       .category-icon { width: 45px; height: 45px; font-size: 25px; }
@@ -309,7 +325,10 @@
     <header>
       <div class="logo" aria-label="Broto"><span class="logo-mark" aria-hidden="true">✳</span>broto<span style="color:#68b76e">.</span></div>
       <span class="header-note">✦ aprender do seu jeito</span>
-      <img class="header-mascot" src="photos/mascote-sentado.svg" alt="" aria-hidden="true">
+      <picture>
+        <source media="(prefers-reduced-motion: reduce)" srcset="photos/broto-3d.webp">
+        <img class="header-mascot" src="photos/broto-mini.webp" alt="">
+      </picture>
     </header>
     <main>
       <section id="home" class="hero screen" aria-labelledby="home-title">
@@ -325,7 +344,11 @@
         </div>
         <div class="hero-art">
           <div class="hero-spark" aria-hidden="true">✳</div>
-          <img class="hero-mascot" src="photos/mascote-sentado.svg" alt="Mascote do Broto: Shih Tzu preto, branco e marrom sentado de frente, com as patinhas à mostra.">
+          <picture>
+            <source media="(prefers-reduced-motion: reduce)" srcset="photos/broto-3d.webp">
+            <source media="(max-width: 760px)" srcset="photos/broto-mobile.webp">
+            <img class="hero-mascot" src="photos/broto-animado.webp" alt="Mascote do Broto: Shih Tzu tricolor sentado, com coleira verde.">
+          </picture>
           <div class="hero-sticker book" aria-hidden="true">📚</div>
           <div class="hero-sticker world" aria-hidden="true">🌎</div>
         </div>
@@ -337,7 +360,11 @@
             <div><span class="eyebrow">Palavras de todo canto ✳</span><h2 id="courses-title" tabindex="-1">Cursos de idiomas</h2></div>
             <p class="section-intro">Conheça os idiomas da nossa vitrine. Por enquanto, esta página apresenta as opções, sem aulas ou atividades.</p>
           </div>
-          <img class="hero-mascot" src="photos/mascote-sentado.svg" alt="Mascote Shih Tzu sentado">
+          <picture>
+            <source media="(prefers-reduced-motion: reduce)" srcset="photos/broto-3d.webp">
+            <source media="(max-width: 760px)" srcset="photos/broto-mobile.webp">
+            <img class="hero-mascot" src="photos/broto-animado.webp" alt="Mascote Shih Tzu sentado">
+          </picture>
         </div>
         <div class="course-grid">
           <article class="course-card"><span class="course-icon" aria-hidden="true">💬</span><span class="course-greeting" aria-hidden="true">Hello!</span><h3>Inglês</h3><p>Para se comunicar pelo mundo.</p></article>
