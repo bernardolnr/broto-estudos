@@ -33,9 +33,9 @@
     button:focus-visible, summary:focus-visible { outline: 3px solid #ec9b3a; outline-offset: 4px; }
     [hidden] { display: none !important; }
     .shell { width: min(1240px, calc(100% - 48px)); margin: auto; }
-    header { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; justify-content: space-between; padding: 8px 0; border-radius: 0 0 18px 18px; background: #e5f1d6ed; backdrop-filter: blur(8px); }
+    header { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; justify-content: space-between; padding: 8px 0; border-radius: 0 0 18px 18px; background: #e5f1d6; }
     picture { display: contents; }
-    .header-mascot { flex: none; width: 72px; height: 78px; object-fit: contain; filter: drop-shadow(2px 4px 2px #27473538); }
+    .header-mascot { flex: none; width: 72px; height: 78px; object-fit: contain; }
     .logo { display: inline-flex; align-items: center; gap: 10px; font: 900 30px/1 Fredoka, sans-serif; letter-spacing: -1.8px; }
     .logo-mark { display: grid; place-items: center; width: 37px; height: 37px; color: #f7f6e9; background: #278c55; border-radius: 12px 12px 12px 4px; transform: rotate(-9deg); font-size: 27px; line-height: 1; }
     .header-note, .eyebrow, .tiny-label { font-size: 13px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
@@ -79,7 +79,7 @@
       background: #e0efc5; transform: rotate(14deg); z-index: -2; animation: blob 8s ease-in-out infinite alternate;
     }
     .hero-art::after { content: ""; position: absolute; width: 80%; aspect-ratio: 1; border: 2px dashed #86bb86; border-radius: 50%; z-index: -1; animation: orbit 70s linear infinite; }
-    .hero-mascot { width: min(100%, 550px); height: auto; aspect-ratio: 600 / 708; object-fit: contain; filter: drop-shadow(0 14px 9px #35542a38); }
+    .hero-mascot { width: min(100%, 550px); height: auto; aspect-ratio: 600 / 708; object-fit: contain; }
     .hero-sticker { position: absolute; z-index: 2; display: grid; place-items: center; width: 105px; height: 105px; border: 4px solid #fffdf4; border-radius: 28px; background: #f8d788; box-shadow: 0 12px 18px #24492d24; font-size: 55px; animation: float 4s ease-in-out infinite; }
     .hero-sticker.book { left: 0; bottom: 10%; transform: rotate(-15deg); }
     .hero-sticker.world { right: 3%; bottom: 6%; background: #d7d5f0; transform: rotate(13deg); animation-delay: -2s; }
@@ -326,8 +326,8 @@
       <div class="logo" aria-label="Broto"><span class="logo-mark" aria-hidden="true">✳</span>broto<span style="color:#68b76e">.</span></div>
       <span class="header-note">✦ aprender do seu jeito</span>
       <picture>
-        <source media="(prefers-reduced-motion: reduce)" srcset="photos/broto-3d.webp?v=3">
-        <img class="header-mascot" src="photos/broto-mini.webp?v=3" alt="">
+        <source media="(prefers-reduced-motion: reduce)" srcset="photos/broto-3d.webp?v=4">
+        <img class="header-mascot" src="photos/broto-mini.webp?v=4" alt="">
       </picture>
     </header>
     <main>
@@ -345,9 +345,9 @@
         <div class="hero-art">
           <div class="hero-spark" aria-hidden="true">✳</div>
           <picture>
-            <source media="(prefers-reduced-motion: reduce)" srcset="photos/broto-3d.webp?v=3">
-            <source media="(max-width: 760px)" srcset="photos/broto-mobile.webp?v=3">
-            <img class="hero-mascot" src="photos/broto-animado.webp?v=3" alt="Mascote do Broto: Shih Tzu tricolor sentado, com coleira verde.">
+            <source media="(prefers-reduced-motion: reduce)" srcset="photos/broto-3d.webp?v=4">
+            <source media="(max-width: 760px)" srcset="photos/broto-mobile.webp?v=4">
+            <img class="hero-mascot" src="photos/broto-animado.webp?v=4" alt="Mascote do Broto: Shih Tzu tricolor sentado, com coleira verde.">
           </picture>
           <div class="hero-sticker book" aria-hidden="true">📚</div>
           <div class="hero-sticker world" aria-hidden="true">🌎</div>
@@ -361,9 +361,9 @@
             <p class="section-intro">Conheça os idiomas da nossa vitrine. Por enquanto, esta página apresenta as opções, sem aulas ou atividades.</p>
           </div>
           <picture>
-            <source media="(prefers-reduced-motion: reduce)" srcset="photos/broto-3d.webp?v=3">
-            <source media="(max-width: 760px)" srcset="photos/broto-mobile.webp?v=3">
-            <img class="hero-mascot" src="photos/broto-animado.webp?v=3" alt="Mascote Shih Tzu sentado">
+            <source media="(prefers-reduced-motion: reduce)" srcset="photos/broto-3d.webp?v=4">
+            <source media="(max-width: 760px)" srcset="photos/broto-mobile.webp?v=4">
+            <img class="hero-mascot" src="photos/broto-animado.webp?v=4" alt="Mascote Shih Tzu sentado">
           </picture>
         </div>
         <div class="course-grid">
